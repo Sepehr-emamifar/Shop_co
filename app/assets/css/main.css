@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@theme static {
+  --font-sans: 'Public Sans';
+  --font-satoshiB: 'Satoshi Bold', sans-serif;
+  --font-satoshiM: 'Satoshi Medium', sans-serif;
+  --font-satoshiR: 'Satoshi Regular', sans-serif;
+  --font-integralCf: 'Integralcf Bold', sans-serif;
+
+  --color-hero-bg: #F2F0F1;
+  --color-card-bg: #F0EEED;
+}
+
+[dir="rtl"] {
+  --font-integralCf: 'IRANYEKAN BOLD', sans-serif;
+  --font-satoshiB: 'IRANYEKAN BOLD', sans-serif;
+  --font-satoshiM: 'IRANYEKAN MEDIUM', sans-serif;
+  --font-satoshiR: 'IRANYEKAN REGULAR', sans-serif;
+} 
+
+
+@font-face {
+    font-family: 'Integralcf Bold';
+    src: url('/fonts/english/integralcf-bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi Bold';
+    src: url('/fonts/english/Satoshi-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi Medium';
+    src: url('/fonts/english/Satoshi-Medium.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Satoshi Regular';
+    src: url('/fonts/english/Satoshi-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'IRANYEKAN BOLD';
+    src: url('/fonts/persian/Qs_Iranyekan-bold.TTF') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IRANYEKAN REGULAR';
+    src: url('/fonts/persian/Qs_Iranyekan.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IRANYEKAN MEDIUM';
+    src: url('/fonts/persian/Qs_Iranyekan-medium.TTF') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.auth-fade-enter-active,
+.auth-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.auth-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.auth-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}

@@ -1,0 +1,279 @@
+{
+  "banner":{
+    "text":"Sign up and get 20% off to your first order . ",
+    "signUp":" SignUp Now "
+  },
+  "header":{
+    "shop":"Shop",
+    "new":"New Arrivals",
+    "brands": "Brands",
+    "search":"Search for products ...",
+    "onSale": "Most Popular"
+  },
+  "search": {
+  "placeholder": "Search for products...",
+  "searchingFor": "Searching for:",
+  "noResults": "No results found",
+  "popularSearches": "Popular searches",
+  "title": "Search"
+  },
+  "hero": {
+    "title": "FIND CLOTHES THAT MATCHES YOUR STYLE",
+    "description": "Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.",
+    "cta": "Shop Now",
+    "stats": {
+      "brands": {
+        "count": "200+",
+        "label": "International Brands"
+      },
+      "products": {
+        "count": "2,000+",
+        "label": "High-Quality Products"
+      },
+      "customers": {
+        "count": "30,000+",
+        "label": "Happy Customers"
+      }
+    }
+  },
+  "common": {
+    "home": "Shop.co",
+    "products": "Products",
+    "cart": "Cart",
+    "login": "Login",
+    "logout": "Logout",
+    "register": "Register",
+    "search": "Search",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "viewAll": "View All",
+    "topSelling":"TOP SELLING",
+    "name": "Full Name"
+  },
+  "products": {
+    "title": "Products",
+    "addToCart": "Add to Cart",
+    "price": "Price",
+    "inStock": "In Stock",
+    "outOfStock": "Out of Stock",
+    "category": "Category",
+    "description": "Description"
+  },
+  "admin": {
+    "dashboard": "Dashboard",
+    "manageProducts": "Manage Products",
+    "orders": "Orders",
+    "users": "Users",
+    "addProduct": "Add Product",
+    "productName": "Product Name",
+    "productPrice": "Product Price"
+  },
+
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "loginTitle": "Login to Your Account",
+    "registerTitle": "Register",
+    "forgotPassword": "Forgot Password",
+    "loginTab": "Login",
+    "signUpTab": "Sign Up",
+    "errors": {
+      "emailTaken": "An account with this email already exists",
+      "invalidCredentials": "Incorrect email or password"
+    }
+  },
+
+  "newsLetter": {
+    "text": "STAY UPTO DATE ABOUT OUR LATEST OFFERS",
+    "emailInput": "Enter your email address",
+    "emailSubmit": "Subscripe to Newsletter"
+  },
+  "footer": {
+    "description": "We have clothes that suits your style and which you're proud to wear. From women to men.",
+    "company": {
+      "title": "Company",
+      "about": "About",
+      "features": "Features",
+      "works": "Works",
+      "career": "Career"
+    },
+    "help": {
+      "title": "Help",
+      "support": "Customer Support",
+      "delivery": "Delivery Details",
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy"
+    },
+    "faq":{
+      "title": "FAQ",
+      "account":"Account",
+      "manage":"Mange Deliveries",
+      "orders":"Orders",
+      "payment":"Payment"
+    },
+    "resources": {
+      "title": "Resources",
+      "ebooks": "Free eBooks",
+      "tutorials": "Development Tutorial",
+      "blog": "How to - Blog",
+      "playlist": "Youtube Playlist"
+    },
+    "copyright": "Shop.co © 2000-{year}, All Rights Reserved"
+  },
+  "newArrival":{
+    "Products1": "T-SHIRT WITH TAPE DETAILS",
+    "Products2": "SKINNY FIT JEANS",
+    "Products3": "CHECKERED SHIRT",
+    "Products4": "SLEEVE STRIPED T-SHIRT"
+  },
+  "topSelling":{
+    "Products1":  "Vertical Striped Shirt",
+    "Products2": "Courage Graphic T-shirt",
+    "Products3": "Loose Fit Bermuda Shorts",
+    "Products4": "Faded Skinny Jeans"
+  },
+  "browseByStyle": {
+    "title": "BROWSE BY DRESS STYLE",
+    "casual": "Casual",
+    "formal": "Formal",
+    "party": "Party",
+    "gym": "Gym"
+  },
+  "happyCustomers": {
+  "title": "OUR HAPPY CUSTOMERS",
+  "reviews": {
+    "review1": {
+      "name": "Alex K.",
+      "rating": 5,
+      "text": "Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range of options they offer is truly remarkable, catering to a variety of tastes and occasions."
+    },
+    "review2": {
+      "name": "Sarah M.",
+      "rating": 5,
+      "text": "I'm blown away by the quality and style of the clothes I received from Shop.co. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations."
+    },
+    "review3": {
+      "name": "James L.",
+      "rating": 4,
+      "text": "As someone who's always on the lookout for unique fashion pieces, I'm thrilled to have stumbled upon Shop.co. The selection of clothes is not only diverse but also on-point with the latest trends."
+    },
+    "review4": {
+      "name": "Emily R.",
+      "rating": 5,
+      "text": "Shop.co has completely transformed my wardrobe! The attention to detail and the premium fabrics make every purchase feel special. I can't recommend them enough for anyone looking to elevate their style."
+    }
+  }
+  },
+  "breadcrumb": {
+    "home": "Home",
+    "products": "Products",
+    "cart": "Cart",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "signUp": "Sign Up",
+    "account": "Account",
+    "dashboard": "Dashboard"
+  },
+  "filterSideBar": {
+    "filter": "Filters",
+    "categories": "Categories",
+    "price": "Price",
+    "priceMin": "Min",
+    "priceMax": "Max",
+    "colors": "Colors",
+    "size": "Size",
+    "style": "Style",
+    "applyFilters": "Apply Filters",
+    "clearAll": "Clear All",
+    "showing": "Showing {count} of {total} Products",
+    "sortBy": "Sort by:",
+    "noResults": "No products found",
+    "noResultsSubtitle": "Try adjusting your filters to find what you're looking for",
+    "sortOptions": {
+      "featured": "Featured",
+      "newest": "Newest",
+      "priceLowHigh": "Price: Low to High",
+      "priceHighLow": "Price: High to Low",
+      "topRated": "Top Rated",
+      "popular": "Most Popular"
+    },
+    "hideFilters": "Hide Filters",
+    "showFilters": "Show Filters",
+    "sizes": {
+      "xxs": "XX-Small",
+      "xs": "X-Small",
+      "s": "Small",
+      "m": "Medium",
+      "l": "Large",
+      "xl": "X-Large",
+      "xxl": "XX-Large",
+      "xxxl": "3X-Large",
+      "xxxxl": "4X-Large"
+    },
+    "styles": {
+      "casual": "Casual",
+      "formal": "Formal",
+      "party": "Party",
+      "gym": "Gym"
+    }
+  },
+  "productDetail": {
+    "reviews": "reviews",
+    "selectColor": "Select Color",
+    "selectSize": "Select Size",
+    "selectColorAndSize": "Please select a color and size first",
+    "inStockCount": "{count} in stock",
+    "addToCart": "Add to Cart",
+    "added": "Added",
+    "notFound": "Product not found",
+    "relatedProducts": "You Might Also Like",
+    "outOfStock":"Out of Stock"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "emptySubtitle": "You haven't added anything to your cart yet",
+    "startShopping": "Start Shopping",
+    "moreItems": "more item(s)",
+    "viewCart": "View Cart",
+    "clearCart": "Clear Cart",
+    "orderSummary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "checkout": "Checkout",
+    "remove": "Remove",
+    "selectAddress": "Delivery Address",
+    "noAddressYet": "You have no saved address.",
+    "addressRequired": "Please select a delivery address",
+    "unitPrice": "${price} each"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "profileTab": "Profile",
+    "ordersTab": "Orders",
+    "noOrders": "You haven't placed any orders yet",
+    "orderId": "Order",
+    "backToShop": "Back to Shop",
+    "addressesTab": "Addresses",
+    "addAddress": "Add Address",
+    "addressTitle": "Label",
+    "city": "City",
+    "addressDetails": "Full Address",
+    "noAddresses": "No saved addresses yet",
+    "addressesCount": "{count} saved address(es)"
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "notFoundSubtitle": "The page you're looking for doesn't exist or has been moved.",
+    "genericTitle": "Something went wrong",
+    "genericSubtitle": "An unexpected error occurred. Please try again.",
+    "backHome": "Back to Home",
+    "tryAgain": "Try Again"
+}
+}
