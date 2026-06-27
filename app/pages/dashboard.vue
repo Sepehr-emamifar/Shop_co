@@ -16,14 +16,20 @@
             : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'"
           @click="activeTab = tab.value"
         >
-          <UIcon :name="tab.icon" class="size-4" />
+          <UIcon
+            :name="tab.icon"
+            class="size-4"
+          />
           {{ tab.label }}
         </button>
       </div>
     </div>
 
     <!-- Profile -->
-    <div v-if="activeTab === 'profile'" class="max-w-md mx-auto">
+    <div
+      v-if="activeTab === 'profile'"
+      class="max-w-md mx-auto"
+    >
       <div class="rounded-3xl bg-card-bg dark:bg-gray-800/50 p-6">
         <div class="flex items-center gap-4 mb-6">
           <div class="size-16 rounded-full bg-black dark:bg-white flex items-center justify-center shrink-0">
@@ -32,7 +38,9 @@
             </span>
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-sm text-gray-500 dark:text-gray-400 font-satoshiR truncate">{{ auth.currentUser?.email }}</p>
+            <p class="text-sm text-gray-500 dark:text-gray-400 font-satoshiR truncate">
+              {{ auth.currentUser?.email }}
+            </p>
           </div>
         </div>
 
@@ -80,10 +88,21 @@
     </div>
 
     <!-- Orders -->
-    <div v-else-if="activeTab === 'orders'" class="max-w-2xl mx-auto">
-      <div v-if="orders.orders.length === 0" class="py-16 flex flex-col items-center text-center">
-        <UIcon name="i-lucide-package" class="size-12 text-gray-300 dark:text-gray-600 mb-4" />
-        <p class="font-satoshiM text-lg text-black dark:text-white mb-1">{{ t('dashboard.noOrders') }}</p>
+    <div
+      v-else-if="activeTab === 'orders'"
+      class="max-w-2xl mx-auto"
+    >
+      <div
+        v-if="orders.orders.length === 0"
+        class="py-16 flex flex-col items-center text-center"
+      >
+        <UIcon
+          name="i-lucide-package"
+          class="size-12 text-gray-300 dark:text-gray-600 mb-4"
+        />
+        <p class="font-satoshiM text-lg text-black dark:text-white mb-1">
+          {{ t('dashboard.noOrders') }}
+        </p>
         <UButton
           :label="t('cart.startShopping')"
           :to="localePath('/products')"
@@ -92,7 +111,10 @@
         />
       </div>
 
-      <div v-else class="flex flex-col gap-4">
+      <div
+        v-else
+        class="flex flex-col gap-4"
+      >
         <div
           v-for="order in orders.orders"
           :key="order.id"
@@ -103,7 +125,9 @@
               <p class="font-satoshiB text-sm text-black dark:text-white">
                 {{ t('dashboard.orderId') }} #{{ order.id.slice(0, 8) }}
               </p>
-              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-satoshiR">{{ formatDate(order.createdAt) }}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5 font-satoshiR">
+                {{ formatDate(order.createdAt) }}
+              </p>
             </div>
             <span class="font-satoshiB text-base text-black dark:text-white">${{ order.total }}</span>
           </div>
@@ -111,10 +135,21 @@
           <USeparator class="mb-4" />
 
           <div class="flex flex-col gap-3">
-            <div v-for="item in order.items" :key="`${item.productId}-${item.color}-${item.size}`" class="flex items-center gap-3">
-              <NuxtImg :src="item.image" :alt="item.name" class="size-12 rounded-lg object-cover shrink-0" format="webp" />
+            <div
+              v-for="item in order.items"
+              :key="`${item.productId}-${item.color}-${item.size}`"
+              class="flex items-center gap-3"
+            >
+              <NuxtImg
+                :src="item.image"
+                :alt="item.name"
+                class="size-12 rounded-lg object-cover shrink-0"
+                format="webp"
+              />
               <div class="flex-1 min-w-0">
-                <p class="font-satoshiM text-sm text-black dark:text-white line-clamp-1">{{ item.name }}</p>
+                <p class="font-satoshiM text-sm text-black dark:text-white line-clamp-1">
+                  {{ item.name }}
+                </p>
                 <p class="text-xs text-gray-500 dark:text-gray-400 font-satoshiR">
                   {{ item.colorLabel }} · {{ item.size.toUpperCase() }} · ×{{ item.quantity }}
                 </p>
@@ -127,7 +162,10 @@
     </div>
 
     <!-- Addresses -->
-    <div v-else class="max-w-2xl mx-auto">
+    <div
+      v-else
+      class="max-w-2xl mx-auto"
+    >
       <div class="flex items-center justify-between mb-6">
         <p class="font-satoshiM text-sm text-gray-500 dark:text-gray-400">
           {{ t('dashboard.addressesCount', { count: addresses.addresses.length }) }}
@@ -141,21 +179,38 @@
         />
       </div>
 
-      <div v-if="addresses.addresses.length === 0" class="py-16 flex flex-col items-center text-center">
-        <UIcon name="i-lucide-map-pin" class="size-12 text-gray-300 dark:text-gray-600 mb-4" />
-        <p class="font-satoshiM text-lg text-black dark:text-white">{{ t('dashboard.noAddresses') }}</p>
+      <div
+        v-if="addresses.addresses.length === 0"
+        class="py-16 flex flex-col items-center text-center"
+      >
+        <UIcon
+          name="i-lucide-map-pin"
+          class="size-12 text-gray-300 dark:text-gray-600 mb-4"
+        />
+        <p class="font-satoshiM text-lg text-black dark:text-white">
+          {{ t('dashboard.noAddresses') }}
+        </p>
       </div>
 
-      <div v-else class="grid grid-cols-1 gap-4"
-      :dir="locale === 'fa' ? 'rtl' : 'ltr' ">
+      <div
+        v-else
+        class="grid grid-cols-1 gap-4"
+        :dir="locale === 'fa' ? 'rtl' : 'ltr' "
+      >
         <div
           v-for="addr in addresses.addresses"
           :key="addr.id"
           class="rounded-2xl bg-card-bg dark:bg-gray-800/50 p-5 relative transition-shadow hover:shadow-md dark:hover:shadow-white/5"
         >
-          <p class="font-satoshiB text-sm text-black dark:text-white mb-1">{{ addr.title }}</p>
-          <p class="text-sm text-gray-600 dark:text-gray-400 font-satoshiR">{{ addr.fullName }}</p>
-          <p class="text-sm text-gray-600 dark:text-gray-400 font-satoshiR">{{ addr.city }} — {{ addr.details }}</p>
+          <p class="font-satoshiB text-sm text-black dark:text-white mb-1">
+            {{ addr.title }}
+          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 font-satoshiR">
+            {{ addr.fullName }}
+          </p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 font-satoshiR">
+            {{ addr.city }} — {{ addr.details }}
+          </p>
 
           <UButton
             icon="i-lucide-trash-2"

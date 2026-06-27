@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 export interface User {
   name: string
   email: string
-  password: string 
+  password: string
 }
 
 const USERS_KEY = 'shop-co-users'
@@ -76,7 +76,7 @@ export const useAuthStore = defineStore('auth', {
       if (!this.currentUser) return
       this.currentUser.name = name
       localStorage.setItem(SESSION_KEY, JSON.stringify(this.currentUser))
-    
+
       const users = this.getUsers()
       const user = users.find(u => u.email === this.currentUser!.email)
       if (user) {

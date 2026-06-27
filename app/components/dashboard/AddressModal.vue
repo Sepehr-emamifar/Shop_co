@@ -1,7 +1,13 @@
 <template>
-  <UModal v-model:open="isOpen" :title="t('dashboard.addAddress')">
+  <UModal
+    v-model:open="isOpen"
+    :title="t('dashboard.addAddress')"
+  >
     <template #body>
-      <form class="flex flex-col gap-5" @submit.prevent="handleSubmit">
+      <form
+        class="flex flex-col gap-5"
+        @submit.prevent="handleSubmit"
+      >
         <div>
           <label class="mb-2 block text-sm font-satoshiM text-black dark:text-white">
             {{ t('dashboard.addressTitle') }}

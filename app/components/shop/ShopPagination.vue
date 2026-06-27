@@ -1,5 +1,8 @@
 <template>
-  <div class="flex justify-center" dir="ltr">
+  <div
+    class="flex justify-center"
+    dir="ltr"
+  >
     <UPagination
       v-model:page="page"
       :total="total"

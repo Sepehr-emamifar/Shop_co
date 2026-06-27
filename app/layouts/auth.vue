@@ -7,7 +7,10 @@
     </div>
 
     <header class="relative z-10 flex items-center justify-between px-6 py-6 max-w-7xl mx-auto">
-      <NuxtLink :to="localePath('/')" class="font-integralCf text-xl lg:text-2xl text-black dark:text-white">
+      <NuxtLink
+        :to="localePath('/')"
+        class="font-integralCf text-xl lg:text-2xl text-black dark:text-white"
+      >
         {{ t('common.home') }}
       </NuxtLink>
       <div class="flex items-center gap-2">
@@ -20,7 +23,10 @@
       <div class="w-full max-w-md">
         <AuthCard>
           <AuthTabs />
-          <Transition name="auth-fade" mode="out-in">
+          <Transition
+            name="auth-fade"
+            mode="out-in"
+          >
             <div :key="route.path">
               <slot />
             </div>

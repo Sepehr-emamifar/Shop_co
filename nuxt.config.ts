@@ -1,13 +1,11 @@
 export default defineNuxtConfig({
-  compatibilityDate: '2025-01-15',
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-  
     '@nuxtjs/i18n',
     '@pinia/nuxt',
-    '@nuxt/image',
-    
+    '@nuxt/image'
+
   ],
 
   devtools: {
@@ -16,10 +14,10 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  
   routeRules: {
     '/': { prerender: true }
   },
+  compatibilityDate: '2025-01-15',
 
   eslint: {
     config: {
@@ -33,14 +31,14 @@ export default defineNuxtConfig({
   i18n: {
     defaultLocale: 'fa',
     strategy: 'prefix',
-    
+
     locales: [
       {
         code: 'fa',
         name: 'فارسی',
         iso: 'fa-IR',
         dir: 'rtl',
-        file: 'fa.json' 
+        file: 'fa.json'
       },
       {
         code: 'en',
@@ -50,10 +48,9 @@ export default defineNuxtConfig({
         file: 'en.json'
       }
     ],
-    
-  
+
     langDir: 'locales',
-    
+
     detectBrowserLanguage: {
       useCookie: true,
       cookieKey: 'i18n_redirected',

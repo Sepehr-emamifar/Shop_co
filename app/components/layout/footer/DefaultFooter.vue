@@ -6,9 +6,9 @@
           <h3 class="text-white font-integralCf text-3xl sm:text-4xl md:text-5xl leading-snug md:basis-7/12 lg:basis-7/12 text-center md:text-start">
             {{ t('newsLetter.text') }}
           </h3>
-          
+
           <div class="font-satoshiR flex flex-col gap-3.5 w-full sm:w-10/12 basis-6/12 lg:basis-4/12 mx-auto">
-            <UInput 
+            <UInput
               v-model="email"
               :placeholder="t('newsLetter.emailInput')"
               icon="i-lucide-mail"
@@ -16,7 +16,7 @@
               variant="none"
               class="bg-white rounded-3xl p-1.5 w-full focus-within:ring-2 focus-within:ring-white/50 transition-all"
               :ui="{
-                  base: 'text-black dark:text-black placeholder:text-gray-500 dark:placeholder:text-gray-600'
+                base: 'text-black dark:text-black placeholder:text-gray-500 dark:placeholder:text-gray-600'
               }"
             />
             <UButton
@@ -33,7 +33,7 @@
       <BaseContainer class="px-10">
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 md:gap-6 lg:gap-8">
           <div class="col-span-2 md:col-span-1">
-            <NuxtLink 
+            <NuxtLink
               :to="localePath('/')"
               class="font-integralCf text-3xl lg:text-4xl hover:opacity-80 transition-opacity text-black dark:text-white inline-block mb-4"
             >
@@ -58,13 +58,20 @@
             </div>
           </div>
 
-          <div v-for="col in navigationColumns" :key="col.titleKey" class="flex flex-col gap-4">
+          <div
+            v-for="col in navigationColumns"
+            :key="col.titleKey"
+            class="flex flex-col gap-4"
+          >
             <h4 class="font-satoshiM text-base uppercase tracking-widest text-black dark:text-white mb-2">
               {{ t(col.titleKey) }}
             </h4>
             <ul class="flex flex-col gap-3 font-satoshiR text-sm text-gray-600 dark:text-gray-400">
-              <li v-for="link in col.links" :key="link.key">
-                <NuxtLink 
+              <li
+                v-for="link in col.links"
+                :key="link.key"
+              >
+                <NuxtLink
                   :to="localePath(link.to)"
                   class="hover:text-black dark:hover:text-white transition-colors"
                 >
@@ -75,7 +82,10 @@
           </div>
         </div>
 
-        <USeparator class="my-8" size="sm" />
+        <USeparator
+          class="my-8"
+          size="sm"
+        />
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4">
           <p class="text-sm text-gray-600 dark:text-gray-400 font-satoshiR text-center sm:text-start">
@@ -83,14 +93,14 @@
           </p>
 
           <div class="flex items-center gap-2 flex-wrap px-6">
-            <UBadge 
-              v-for="payment in ['visa', 'mastercard', 'paypal', 'applepay', 'googlepay']" 
+            <UBadge
+              v-for="payment in ['visa', 'mastercard', 'paypal', 'applepay', 'googlepay']"
               :key="payment"
-              color="neutral" 
-              variant="subtle" 
+              color="neutral"
+              variant="subtle"
               class="bg-white dark:bg-white/5 border border-black/5 dark:border-white/5 px-3 py-1.5"
             >
-               <span class="text-[10px] font-bold uppercase tracking-tighter">{{ payment }}</span>
+              <span class="text-[10px] font-bold uppercase tracking-tighter">{{ payment }}</span>
             </UBadge>
           </div>
         </div>
@@ -150,4 +160,3 @@ const navigationColumns = [
   }
 ]
 </script>
-

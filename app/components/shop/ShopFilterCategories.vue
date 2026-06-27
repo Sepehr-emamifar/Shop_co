@@ -43,13 +43,13 @@ const emit = defineEmits<{
 const toggleCategory = (value: string) => {
   const newValue = [...props.modelValue]
   const index = newValue.indexOf(value)
-  
+
   if (index > -1) {
     newValue.splice(index, 1)
   } else {
     newValue.push(value)
   }
-  
+
   emit('update:modelValue', newValue)
 }
 </script>

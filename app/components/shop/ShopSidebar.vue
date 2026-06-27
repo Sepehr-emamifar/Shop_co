@@ -1,9 +1,11 @@
 <template>
   <div class="h-full flex flex-col dark:bg-linear-to-br dark:from-gray-950 dark:via-gray-900 dark:to-black transition-colors duration-300 rounded-xl overflow-hidden shadow-sm dark:shadow-white/5">
-
     <div class="shrink-0 flex items-center justify-between p-4 border-b border-black/10 dark:border-white/10">
       <h3 class="font-satoshiBold text-base text-black dark:text-white flex items-center gap-2">
-        <UIcon name="i-lucide-sliders-horizontal" class="size-5" />
+        <UIcon
+          name="i-lucide-sliders-horizontal"
+          class="size-5"
+        />
         {{ t('filterSideBar.filter') }}
       </h3>
 
@@ -31,7 +33,10 @@
       </div>
     </div>
 
-    <div v-if="hasActiveFilters" class="flex flex-wrap gap-2 px-4 py-3 border-b border-black/10 dark:border-white/10">
+    <div
+      v-if="hasActiveFilters"
+      class="flex flex-wrap gap-2 px-4 py-3 border-b border-black/10 dark:border-white/10"
+    >
       <span
         v-for="chip in activeChips"
         :key="chip.key"
@@ -39,7 +44,10 @@
         @click="removeChip(chip)"
       >
         {{ chip.label }}
-        <UIcon name="i-lucide-x" class="size-3.5 transition-transform duration-200 group-hover:rotate-90" />
+        <UIcon
+          name="i-lucide-x"
+          class="size-3.5 transition-transform duration-200 group-hover:rotate-90"
+        />
       </span>
     </div>
 
@@ -67,7 +75,9 @@
         <template #price>
           <ShopFilterPrice
             :model-value="filters.price"
-            :min="0" :max="500" :step="10"
+            :min="0"
+            :max="500"
+            :step="10"
             @update:model-value="updatePrice($event)"
           />
         </template>
@@ -112,10 +122,10 @@ const { t } = useI18n()
 
 const categoryLabels: Record<string, string> = {
   't-shirts': 'T-shirts',
-  shorts: 'Shorts',
-  shirts: 'Shirts',
-  hoodie: 'Hoodie',
-  jeans: 'Jeans'
+  'shorts': 'Shorts',
+  'shirts': 'Shirts',
+  'hoodie': 'Hoodie',
+  'jeans': 'Jeans'
 }
 
 const openAccordions = ref<string[]>(['categories', 'price', 'colors', 'size', 'style'])
@@ -169,12 +179,12 @@ const accordionItems = computed<AccordionItem[]>(() => [
 
 const hasActiveFilters = computed(() => {
   const f = filters.value
-  return f.categories.length > 0 ||
-    f.price[0] > 0 ||
-    f.price[1] < 500 ||
-    f.colors.length > 0 ||
-    f.sizes.length > 0 ||
-    f.styles.length > 0
+  return f.categories.length > 0
+    || f.price[0] > 0
+    || f.price[1] < 500
+    || f.colors.length > 0
+    || f.sizes.length > 0
+    || f.styles.length > 0
 })
 
 interface Chip {
@@ -188,16 +198,16 @@ const activeChips = computed<Chip[]>(() => {
   const chips: Chip[] = []
   const f = filters.value
 
-  f.categories.forEach(val => {
+  f.categories.forEach((val) => {
     chips.push({ key: `cat-${val}`, label: categoryLabels[val] || val, group: 'categories', value: val })
   })
-  f.colors.forEach(val => {
+  f.colors.forEach((val) => {
     chips.push({ key: `color-${val}`, label: val, group: 'colors', value: val })
   })
-  f.sizes.forEach(val => {
+  f.sizes.forEach((val) => {
     chips.push({ key: `size-${val}`, label: val.toUpperCase(), group: 'sizes', value: val })
   })
-  f.styles.forEach(val => {
+  f.styles.forEach((val) => {
     const style = styles.value.find(s => s.value === val)
     chips.push({ key: `style-${val}`, label: style?.label || val, group: 'styles', value: val })
   })

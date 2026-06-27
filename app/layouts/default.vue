@@ -14,8 +14,6 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n()
-
 const title = 'Shop.co'
 const description = 'Choose your Style'
 

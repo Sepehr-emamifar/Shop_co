@@ -1,6 +1,9 @@
 <template>
   <div class="py-24 flex flex-col items-center text-center">
-    <UIcon name="i-lucide-search-x" class="size-12 text-gray-300 dark:text-gray-600 mb-4" />
+    <UIcon
+      name="i-lucide-search-x"
+      class="size-12 text-gray-300 dark:text-gray-600 mb-4"
+    />
     <p class="font-satoshiM text-lg text-black dark:text-white mb-1">
       {{ t('filterSideBar.noResults') }}
     </p>

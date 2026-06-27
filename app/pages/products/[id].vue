@@ -1,10 +1,13 @@
 <template>
   <BaseContainer class="py-6">
     <ClientOnly>
-      <UiBreadCrumb  class="mb-6" />
+      <UiBreadCrumb class="mb-6" />
     </ClientOnly>
 
-    <div v-if="product" class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+    <div
+      v-if="product"
+      class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12"
+    >
       <!-- Gallery -->
       <div class="flex flex-col gap-4">
         <div class="relative rounded-3xl overflow-hidden bg-card-bg dark:bg-gray-800/50 aspect-square">
@@ -13,9 +16,11 @@
             :alt="product.name"
             class="w-full h-full object-cover object-center"
             format="webp"
-            
           />
-          <div v-if="product.discount" class="absolute top-4 end-4 font-satoshiM text-sm px-3 py-1.5 rounded-full bg-red-500 text-white shadow-md">
+          <div
+            v-if="product.discount"
+            class="absolute top-4 end-4 font-satoshiM text-sm px-3 py-1.5 rounded-full bg-red-500 text-white shadow-md"
+          >
             -{{ product.discount }}%
           </div>
         </div>
@@ -56,7 +61,10 @@
         <!-- Price -->
         <div class="flex items-center gap-3 mb-6">
           <span class="font-satoshiB text-3xl text-black dark:text-white">${{ product.price }}</span>
-          <span v-if="product.originalPrice" class="font-satoshiR text-xl text-gray-400 dark:text-gray-500 line-through">
+          <span
+            v-if="product.originalPrice"
+            class="font-satoshiR text-xl text-gray-400 dark:text-gray-500 line-through"
+          >
             ${{ product.originalPrice }}
           </span>
         </div>
@@ -72,7 +80,10 @@
         <div class="mb-6">
           <h3 class="font-satoshiM text-sm text-black dark:text-white mb-3">
             {{ t('productDetail.selectColor') }}
-            <span v-if="selectedColor" class="text-gray-500 dark:text-gray-400 font-satoshiR">— {{ selectedColor.name }}</span>
+            <span
+              v-if="selectedColor"
+              class="text-gray-500 dark:text-gray-400 font-satoshiR"
+            >— {{ selectedColor.name }}</span>
           </h3>
           <div class="flex items-center gap-3">
             <button
@@ -132,15 +143,24 @@
         </div>
 
         <!-- Validation message -->
-        <p v-if="showValidation" class="text-sm text-red-500 mb-3">
+        <p
+          v-if="showValidation"
+          class="text-sm text-red-500 mb-3"
+        >
           {{ t('productDetail.selectColorAndSize') }}
         </p>
 
         <!-- Stock info -->
-        <p v-if="selectedColor && remainingStock > 0" class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+        <p
+          v-if="selectedColor && remainingStock > 0"
+          class="text-xs text-gray-500 dark:text-gray-400 mb-4"
+        >
           {{ t('productDetail.inStockCount', { count: remainingStock }) }}
         </p>
-        <p v-else-if="selectedColor && remainingStock === 0" class="text-xs text-red-500 mb-4">
+        <p
+          v-else-if="selectedColor && remainingStock === 0"
+          class="text-xs text-red-500 mb-4"
+        >
           {{ t('productDetail.outOfStock') }}
         </p>
 
@@ -153,7 +173,10 @@
               :disabled="!selectedColor || quantity <= 1"
               @click="quantity--"
             >
-              <UIcon name="i-lucide-minus" class="size-4" />
+              <UIcon
+                name="i-lucide-minus"
+                class="size-4"
+              />
             </button>
             <span class="w-10 text-center font-satoshiM text-black dark:text-white">{{ quantity }}</span>
             <button
@@ -162,7 +185,10 @@
               :disabled="!selectedColor || quantity >= remainingStock"
               @click="quantity++"
             >
-              <UIcon name="i-lucide-plus" class="size-4" />
+              <UIcon
+                name="i-lucide-plus"
+                class="size-4"
+              />
             </button>
           </div>
 
@@ -179,13 +205,26 @@
     </div>
 
     <!-- Not found -->
-    <div v-else class="py-24 text-center">
-      <p class="font-satoshiM text-lg text-black dark:text-white">{{ t('productDetail.notFound') }}</p>
-      <UButton :label="t('common.viewAll')" :to="localePath('/products')" class="mt-4" color="neutral"/>
+    <div
+      v-else
+      class="py-24 text-center"
+    >
+      <p class="font-satoshiM text-lg text-black dark:text-white">
+        {{ t('productDetail.notFound') }}
+      </p>
+      <UButton
+        :label="t('common.viewAll')"
+        :to="localePath('/products')"
+        class="mt-4"
+        color="neutral"
+      />
     </div>
 
     <!-- Related products -->
-    <div v-if="relatedProducts.length" class="mt-16">
+    <div
+      v-if="relatedProducts.length"
+      class="mt-16"
+    >
       <h2 class="font-integralCf text-2xl lg:text-3xl text-black dark:text-white mb-8">
         {{ t('productDetail.relatedProducts') }}
       </h2>
@@ -218,7 +257,6 @@ const selectedSize = ref<string | null>(null)
 const quantity = ref(1)
 const showValidation = ref(false)
 const justAdded = ref(false)
-
 
 const remainingStock = computed(() => {
   if (!product.value || !selectedColor.value) return 0
@@ -256,7 +294,7 @@ const handleAddToCart = () => {
     showValidation.value = true
     return
   }
-  
+
   showValidation.value = false
   cart.addItem(
     product.value!,

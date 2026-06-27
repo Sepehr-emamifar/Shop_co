@@ -9,9 +9,16 @@
     </h1>
 
     <!-- Skeleton -->
-    <div v-if="!cart.isHydrated" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div
+      v-if="!cart.isHydrated"
+      class="grid grid-cols-1 lg:grid-cols-12 gap-8"
+    >
       <div class="lg:col-span-8 flex flex-col gap-4">
-        <div v-for="n in 3" :key="n" class="flex gap-4 p-4 rounded-2xl bg-card-bg dark:bg-gray-800/50 animate-pulse">
+        <div
+          v-for="n in 3"
+          :key="n"
+          class="flex gap-4 p-4 rounded-2xl bg-card-bg dark:bg-gray-800/50 animate-pulse"
+        >
           <div class="size-24 sm:size-28 rounded-xl bg-gray-200 dark:bg-gray-700 shrink-0" />
           <div class="flex-1 flex flex-col justify-between min-w-0">
             <div class="flex flex-col gap-2 w-full">
@@ -35,10 +42,20 @@
     </div>
 
     <!-- Empty -->
-    <div v-else-if="cart.items.length === 0" class="py-24 flex flex-col items-center text-center">
-      <UIcon name="i-lucide-shopping-cart" class="size-12 text-gray-300 dark:text-gray-600 mb-4" />
-      <p class="font-satoshiM text-lg text-black dark:text-white mb-1">{{ t('cart.empty') }}</p>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 font-satoshiR">{{ t('cart.emptySubtitle') }}</p>
+    <div
+      v-else-if="cart.items.length === 0"
+      class="py-24 flex flex-col items-center text-center"
+    >
+      <UIcon
+        name="i-lucide-shopping-cart"
+        class="size-12 text-gray-300 dark:text-gray-600 mb-4"
+      />
+      <p class="font-satoshiM text-lg text-black dark:text-white mb-1">
+        {{ t('cart.empty') }}
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 font-satoshiR">
+        {{ t('cart.emptySubtitle') }}
+      </p>
       <UButton
         :label="t('cart.startShopping')"
         :to="localePath('/products')"
@@ -48,7 +65,10 @@
     </div>
 
     <!-- Cart content -->
-    <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div
+      v-else
+      class="grid grid-cols-1 lg:grid-cols-12 gap-8"
+    >
       <!-- Items -->
       <div class="lg:col-span-8 flex flex-col gap-4">
         <div
@@ -56,7 +76,10 @@
           :key="`${item.productId}-${item.color}-${item.size}`"
           class="flex gap-4 p-4 rounded-2xl bg-card-bg dark:bg-gray-800/50 transition-shadow hover:shadow-md dark:hover:shadow-white/5"
         >
-          <NuxtLink :to="localePath(`/products/${item.productId}`)" class="shrink-0">
+          <NuxtLink
+            :to="localePath(`/products/${item.productId}`)"
+            class="shrink-0"
+          >
             <NuxtImg
               :src="item.image"
               :alt="item.name"
@@ -92,14 +115,20 @@
             </div>
 
             <div class="flex items-center justify-between mt-2">
-              <div class="flex items-center border border-black/15 dark:border-white/15 rounded-full" dir="ltr">
+              <div
+                class="flex items-center border border-black/15 dark:border-white/15 rounded-full"
+                dir="ltr"
+              >
                 <button
                   type="button"
                   class="size-8 flex items-center justify-center text-black dark:text-white cursor-pointer hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors duration-200 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                   :disabled="item.quantity <= 1"
                   @click="cart.updateQuantity(item.productId, item.color, item.size, item.quantity - 1)"
                 >
-                  <UIcon name="i-lucide-minus" class="size-3.5" />
+                  <UIcon
+                    name="i-lucide-minus"
+                    class="size-3.5"
+                  />
                 </button>
                 <span class="w-8 text-center text-sm font-satoshiM text-black dark:text-white">{{ item.quantity }}</span>
                 <button
@@ -108,7 +137,10 @@
                   :disabled="item.quantity >= maxStockFor(item)"
                   @click="cart.updateQuantity(item.productId, item.color, item.size, item.quantity + 1)"
                 >
-                  <UIcon name="i-lucide-plus" class="size-3.5" />
+                  <UIcon
+                    name="i-lucide-plus"
+                    class="size-3.5"
+                  />
                 </button>
               </div>
               <span class="font-satoshiB text-base text-black dark:text-white">${{ item.price * item.quantity }}</span>
@@ -129,13 +161,20 @@
       <!-- Summary -->
       <div class="lg:col-span-4">
         <div class="rounded-3xl border border-black/10 dark:border-white/10 p-5 sticky top-4">
-          <h2 class="font-satoshiB text-lg text-black dark:text-white mb-4">{{ t('cart.orderSummary') }}</h2>
+          <h2 class="font-satoshiB text-lg text-black dark:text-white mb-4">
+            {{ t('cart.orderSummary') }}
+          </h2>
 
           <!-- Address selection -->
           <div class="mb-5">
-            <p class="font-satoshiM text-sm text-black dark:text-white mb-2">{{ t('cart.selectAddress') }}</p>
+            <p class="font-satoshiM text-sm text-black dark:text-white mb-2">
+              {{ t('cart.selectAddress') }}
+            </p>
 
-            <div v-if="addresses.addresses.length === 0" class="text-sm text-gray-500 dark:text-gray-400 font-satoshiR rounded-xl bg-gray-50 dark:bg-white/5 p-3">
+            <div
+              v-if="addresses.addresses.length === 0"
+              class="text-sm text-gray-500 dark:text-gray-400 font-satoshiR rounded-xl bg-gray-50 dark:bg-white/5 p-3"
+            >
               {{ t('cart.noAddressYet') }}
               <NuxtLink
                 :to="localePath('/dashboard?tab=addresses')"
@@ -145,7 +184,10 @@
               </NuxtLink>
             </div>
 
-            <div v-else class="flex flex-col gap-2">
+            <div
+              v-else
+              class="flex flex-col gap-2"
+            >
               <button
                 v-for="addr in addresses.addresses"
                 :key="addr.id"
@@ -160,7 +202,11 @@
                   class="mt-0.5 size-4 rounded-full border shrink-0 flex items-center justify-center transition-colors duration-200"
                   :class="selectedAddressId === addr.id ? 'border-black dark:border-white bg-black dark:bg-white' : 'border-gray-400 dark:border-gray-600'"
                 >
-                  <UIcon v-if="selectedAddressId === addr.id" name="i-lucide-check" class="size-2.5 text-white dark:text-black" />
+                  <UIcon
+                    v-if="selectedAddressId === addr.id"
+                    name="i-lucide-check"
+                    class="size-2.5 text-white dark:text-black"
+                  />
                 </span>
                 <span class="min-w-0">
                   <span class="block font-satoshiM text-sm text-black dark:text-white">{{ addr.title }}</span>

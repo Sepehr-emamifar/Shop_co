@@ -1,5 +1,8 @@
 <template>
-  <UDropdownMenu :items="languageItems" class="font-satoshiM">
+  <UDropdownMenu
+    :items="languageItems"
+    class="font-satoshiM"
+  >
     <UButton
       :label="currentLanguageLabel"
       trailing-icon="i-lucide-languages"
@@ -13,32 +16,22 @@
 import type { DropdownMenuItem } from '#ui/types'
 
 const { locale, setLocale } = useI18n()
-const router = useRouter()
 const route = useRoute()
 
 type SupportedLocale = 'fa' | 'en'
 
 const changeLanguage = async (newLocale: SupportedLocale) => {
-  
   if (locale.value === newLocale) {
     return
   }
-  
-  try {
-    await setLocale(newLocale)
-    
-    const currentPath = route.path
-    let newPath = ''
-    
-    const pathWithoutLocale = currentPath.replace(/^\/(fa|en)/, '') || '/'
-    
-    newPath = `/${newLocale}${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`
-    
-    
-    await navigateTo(newPath)
-    
-  } catch (error) {
-  }
+
+  await setLocale(newLocale)
+
+  const currentPath = route.path
+  const pathWithoutLocale = currentPath.replace(/^\/(fa|en)/, '') || '/'
+  const newPath = `/${newLocale}${pathWithoutLocale === '/' ? '' : pathWithoutLocale}`
+
+  await navigateTo(newPath)
 }
 
 const languageItems = computed<DropdownMenuItem[][]>(() => [
@@ -64,5 +57,3 @@ const currentLanguageLabel = computed(() => {
   return locale.value === 'fa' ? 'فارسی' : 'English'
 })
 </script>
-
-

@@ -8,8 +8,8 @@
         :max="max"
         :step="step"
         color="neutral"
-        @update:model-value="handleSliderUpdate"
         class="cursor-pointer"
+        @update:model-value="handleSliderUpdate"
       />
     </div>
 
@@ -23,17 +23,17 @@
           :min="min"
           :max="max"
           :placeholder="t('filterSideBar.priceMin')"
-          @update:model-value="updateMin"
           color="neutral"
+          @update:model-value="updateMin"
         >
           <template #leading>
             <span class="text-gray-500 text-xs">$</span>
           </template>
         </UInput>
       </div>
-      
+
       <span class="text-gray-400 text-sm">-</span>
-      
+
       <div class="flex-1">
         <UInput
           :model-value="modelValue[1]"
@@ -42,8 +42,8 @@
           :min="min"
           :max="max"
           :placeholder="t('filterSideBar.priceMax')"
-          @update:model-value="updateMax"
           color="neutral"
+          @update:model-value="updateMax"
         >
           <template #leading>
             <span class="text-gray-500 text-xs">$</span>
@@ -83,7 +83,7 @@ const handleSliderUpdate = (value: number[] | undefined) => {
 const updateMin = (value: number | string) => {
   const numValue = Number(value)
   const maxValue = props.modelValue[1] ?? props.max
-  
+
   if (numValue <= maxValue) {
     emit('update:modelValue', [numValue, maxValue])
   }
@@ -92,7 +92,7 @@ const updateMin = (value: number | string) => {
 const updateMax = (value: number | string) => {
   const numValue = Number(value)
   const minValue = props.modelValue[0] ?? props.min
-  
+
   if (numValue >= minValue) {
     emit('update:modelValue', [minValue, numValue])
   }

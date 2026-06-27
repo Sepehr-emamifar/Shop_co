@@ -27,7 +27,10 @@
 
           <div class="flex items-center gap-2">
             <!-- Mobile Filter Button -->
-            <USlideover :side="locale === 'fa' ? 'right' : 'left'" v-model:open="mobileFilterOpen">
+            <USlideover
+              v-model:open="mobileFilterOpen"
+              :side="locale === 'fa' ? 'right' : 'left'"
+            >
               <UButton
                 icon="i-lucide-sliders-vertical"
                 color="neutral"
@@ -35,7 +38,10 @@
                 class="lg:hidden cursor-pointer rounded-full border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10 transition-colors duration-200"
               />
               <template #content>
-                <ShopSidebar closable @close="mobileFilterOpen = false" />
+                <ShopSidebar
+                  closable
+                  @close="mobileFilterOpen = false"
+                />
               </template>
             </USlideover>
 
@@ -46,7 +52,7 @@
               size="lg"
               class="min-w-44"
               color="neutral"
-              :ui="{ base: 'rounded-full bg-card-bg dark:bg-gray-800/60 border border-black/10 dark:border-white/10 text-black dark:text-white font-satoshiM cursor-pointer transition-all duration-200'}"
+              :ui="{ base: 'rounded-full bg-card-bg dark:bg-gray-800/60 border border-black/10 dark:border-white/10 text-black dark:text-white font-satoshiM cursor-pointer transition-all duration-200' }"
               @update:model-value="setSort($event as SortOption)"
             />
           </div>
@@ -56,7 +62,10 @@
         <UiProductsSkeleton v-if="isPending" />
 
         <!-- Empty -->
-        <UiProductsEmptyState v-else-if="filteredProducts.length == 0" @clear="clearFilters" />
+        <UiProductsEmptyState
+          v-else-if="filteredProducts.length == 0"
+          @clear="clearFilters"
+        />
 
         <!-- Products -->
         <template v-else>
@@ -83,11 +92,16 @@
                 loading="lazy"
               />
               <div class="flex flex-col justify-center py-2 pr-2 gap-1">
-                <h3 class="font-satoshiB text-sm text-black dark:text-white line-clamp-2">{{ product.name }}</h3>
+                <h3 class="font-satoshiB text-sm text-black dark:text-white line-clamp-2">
+                  {{ product.name }}
+                </h3>
                 <span class="text-xs text-gray-400 dark:text-gray-500 font-satoshiR">{{ product.rating }} ⭐</span>
                 <div class="flex items-center gap-2">
                   <span class="font-satoshiB text-base text-black dark:text-white">${{ product.price }}</span>
-                  <span v-if="product.originalPrice" class="text-sm text-gray-400 line-through font-satoshiR">${{ product.originalPrice }}</span>
+                  <span
+                    v-if="product.originalPrice"
+                    class="text-sm text-gray-400 line-through font-satoshiR"
+                  >${{ product.originalPrice }}</span>
                 </div>
               </div>
             </div>
@@ -95,7 +109,10 @@
         </template>
 
         <!-- Pagination -->
-        <div v-if="!isPending && filteredProducts.length > 0" class="mt-8">
+        <div
+          v-if="!isPending && filteredProducts.length > 0"
+          class="mt-8"
+        >
           <ShopPagination
             :model-value="page"
             :total="filteredCount"

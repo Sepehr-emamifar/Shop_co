@@ -1,7 +1,8 @@
 <template>
-
-
-  <form class="flex flex-col gap-5" @submit.prevent="handleLogin">
+  <form
+    class="flex flex-col gap-5"
+    @submit.prevent="handleLogin"
+  >
     <div>
       <label class="mb-2 block text-sm font-satoshiM text-black dark:text-white">{{ t('auth.email') }}</label>
       <UInput
@@ -30,7 +31,12 @@
       />
     </div>
 
-    <p v-if="error" class="text-sm text-red-500">{{ error }}</p>
+    <p
+      v-if="error"
+      class="text-sm text-red-500"
+    >
+      {{ error }}
+    </p>
 
     <UButton
       type="submit"

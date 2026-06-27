@@ -28,8 +28,7 @@ export const useCartStore = defineStore('cart', {
 
     totalPrice: state => state.items.reduce((sum, item) => sum + item.price * item.quantity, 0),
 
-
-    quantityInCartForColor: (state) => (productId: number, color: string) =>
+    quantityInCartForColor: state => (productId: number, color: string) =>
       state.items
         .filter(item => item.productId === productId && item.color === color)
         .reduce((sum, item) => sum + item.quantity, 0)

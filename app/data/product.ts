@@ -17,7 +17,7 @@ const colorMap: Record<string, { name: string, class: string }> = {
 // Deterministic mock stock per color so numbers don't shift between renders
 const stockFor = (value: string, seed: number): number => {
   const hash = [...value].reduce((acc, ch) => acc + ch.charCodeAt(0), 0) + seed
-  return (hash % 15) + 1 
+  return (hash % 15) + 1
 }
 
 const buildColors = (values: string[], seed: number): ColorVariant[] =>
